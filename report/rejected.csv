@@ -1,0 +1,4 @@
+original_value,source,status,reason
+bad..domain,proxy_log,Rejected,Consecutive dots
+-malformed.com,manual,Rejected,Invalid label
+verylonglabelaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com,dns_log,Rejected,Invalid label

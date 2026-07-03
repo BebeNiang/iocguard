@@ -1,0 +1,5 @@
+Processed lines      : 9
+Valid domains        : 0
+Invalid domains      : 3
+Allowlisted domains  : 3
+Suspicious domains   : 3

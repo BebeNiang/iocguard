@@ -1,0 +1,4 @@
+normalized_domain,source,status
+example.com,manual,Accepted
+safe-school.edu,manual,Accepted
+updates.example.org,dns_log,Accepted
