@@ -20,34 +20,46 @@ fn main() -> Result<(), String> {
         if parts.len() < 2 {
             continue;
         }
-        let norm = domain::normalize(parts[0]);
-        let status = match domain::validate(&norm) {
+
+        let original = parts[0].to_string();
+        let source = parts[1].to_string();
+        let norm = domain::normalize(&original);
+
+        // On détermine à la fois le statut et la raison
+        let (status, reason) = match domain::validate(&norm) {
             Ok(_) => {
                 if allowlist.contains(&norm) {
                     al += 1;
-                    domain::DomainStatus::Accepted
+                    (domain::DomainStatus::Accepted, "Allowlisted".to_string())
                 } else if domain::is_suspicious(&norm) {
                     susp += 1;
-                    domain::DomainStatus::Suspicious
+                    (
+                        domain::DomainStatus::Suspicious,
+                        "Suspicious pattern".to_string(),
+                    )
                 } else {
                     v += 1;
-                    domain::DomainStatus::Accepted
+                    (domain::DomainStatus::Accepted, "Valid".to_string())
                 }
             }
             Err(e) => {
                 i += 1;
-                domain::DomainStatus::Rejected(e)
+                (domain::DomainStatus::Rejected(e.clone()), e)
             }
         };
+
+        // On push maintenant avec le champ 'reason'
         records.push(domain::DomainRecord {
-            original: parts[0].to_string(),
+            original,
             normalized: Some(norm),
-            source: parts[1].to_string(),
+            source,
             status,
+            reason,
         });
     }
 
     report::save(&cfg.out, &records, records.len(), v, i, al, susp).map_err(|e| e.to_string())?;
+
     println!(
         "IOCGuard report\nProcessed lines : {}\nValid domains : {}\nInvalid domains : {}\nAllowlisted domains : {}\nSuspicious domains : {}\nReport directory : {}",
         records.len(),

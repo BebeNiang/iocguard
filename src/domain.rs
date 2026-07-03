@@ -36,7 +36,10 @@ pub fn validate(d: &str) -> Result<(), String> {
         }
     }
     // Ajout de la vérification des caractères autorisés (Section 6.2)
-    if !d.chars().all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-') {
+    if !d
+        .chars()
+        .all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-')
+    {
         return Err("Invalid characters".into());
     }
     Ok(())
@@ -83,9 +86,9 @@ mod tests {
     #[test]
     fn test_req_6_allowlisted_suspicious_not_flagged() {
         // La logique est : si c'est dans l'allowlist, on ne doit pas appeler is_suspicious
-        // Ce test confirme que is_suspicious renvoie bien true pour ce domaine, 
+        // Ce test confirme que is_suspicious renvoie bien true pour ce domaine,
         // mais c'est ton main.rs qui doit gérer l'exclusion via l'allowlist.
-        assert!(is_suspicious("safe-school.edu") == false); 
+        assert!(is_suspicious("safe-school.edu") == false);
         // Note: safe-school.edu ne déclenche pas les règles de suspicion
     }
 }
